@@ -183,3 +183,28 @@ bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom, int& e
  return false;
 }         
 
+bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom, bool objectives[NUM_OBJECTIVES], int& score, char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int& entityCount) {
+ if (currentFloor != 4 || currentRoom != 0) {
+  cout << "Cabinet is not present here." << endl;
+  return false;
+ }
+ if (objectives[OBJ_CABINET_UNLOCKED]) {
+  cout << "Cabinet was already opened" << endl;
+  return false;
+ }
+ if (!(objectives[OBJ_CLUE_4] && objectives[OBJ_CLUE_2] && objectives[OBJ_CLUE_7])) {
+  cout << "Find out the code first. Check rooms" << endl;
+  return false;
+ }
+ if (!stringEquals(code, "427")) {
+  cout << "Code is incorrect" << endl;
+  return false;
+ }
+ objectives[OBJ_CABINET_UNLOCKED] = true;
+ applyScoreDelta(score, SCORE_CABINET_UNLOCK);
+ objectives[OBJ_TRAIN_KEY] = true;
+ applyScoreDelta(score, SCORE_TRAIN_KEY);
+ removeItem(roomEntities[currentFloor][currentRoom], entityCount, ENT_CABINET_TRAIN_KEY);
+ cout << "Cabinet is opened. Train Key obtained" << endl;
+ return true;
+}     
