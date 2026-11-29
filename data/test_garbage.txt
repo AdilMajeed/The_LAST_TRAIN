@@ -1,8 +1,0 @@
-not numbers
-1 1
-!!!
-move
-collect %%
-use ***
-
-quit
