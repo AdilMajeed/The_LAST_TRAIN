@@ -65,7 +65,7 @@ bool handleMoveCommand(int targetFloor, int targetRoom,
         targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR)
     {
         cout << " That room does not exist. Floors are 1-" << NUM_FLOORS
-         << " and rooms are 1-" << ROOMS_PER_FLOOR << "." << endl;
+             << " and rooms are 1-" << ROOMS_PER_FLOOR << "." << endl;
         return false;
     }
 

@@ -218,6 +218,7 @@ void applyResourceDelta(int& energy, int& time,
 
 
 
+
 void applyScoreDelta(int& score, int deltaScore)
 {
     score = clampInt(score + deltaScore, 0, MAX_SCORE);
