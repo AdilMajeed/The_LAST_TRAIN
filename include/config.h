@@ -8,7 +8,7 @@ const int TOTAL_ROOMS = 20;
 
 // --- Resource Pools ---
 const int MAX_ENERGY = 100;
-const int MAX_TIME = 50;
+const int MAX_TIME = 100;
 const int INITIAL_ENERGY = 100;
 const int INITIAL_TIME = 50;
 const int INITIAL_SCORE = 0;
@@ -54,5 +54,6 @@ const int SCORE_INSTALL_FUSE        = 20;
 const int SCORE_LIFT_PASS           = 20;
 const int SCORE_PREPARE_TRAIN       = 100;
 const int SCORE_MISSION_VICTORY     = 100;
+const int INITIAL_EMERGENCY_TRIPS = 3;
 
 #endif // CONFIG_H
