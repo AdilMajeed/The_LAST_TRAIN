@@ -207,4 +207,15 @@ bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentR
  removeItem(roomEntities[currentFloor][currentRoom], entityCount, ENT_CABINET_TRAIN_KEY);
  cout << "Cabinet is opened. Train Key obtained" << endl;
  return true;
-}     
+}    
+
+bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES]) {
+ if (objectives[OBJ_MISSION_WON] == true) {
+  return true;
+ }
+ if (energy <= 0 || time <= 0 ) {
+  return true;
+ }
+ return false;
+}
+   
