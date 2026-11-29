@@ -82,5 +82,47 @@ bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom, in
  }
  cout << "An Item was Collected" << endl;
  return true;
-}       
+}
+
+bool handleInspectCommand(int currentFloor, int currentRoom, int& energy, int& time, const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCount, bool objectives[NUM_OBJECTIVES], int& score) {
+ if (currentFloor < 0 || currentFloor >= NUM_FLOORS || currentRoom < 0 || currentRoom >= ROOMS_PER_FLOOR) {
+  cout << "Out of bounds" << endl;
+  return false;
+ }
+ applyResourceDelta(energy, time, COST_INSPECT_ENERGY, COST_INSPECT_TIME);
+ bool found = false;
+ for (int i = 0; i < entityCount; i++) {
+  char c = roomEntities[currentFloor][currentRoom][i];
+  if (c == ENT_CLUE_4) {
+   cout << "You found a clue: the digit 4." << endl;
+   found = true;
+   if (!objectives[OBJ_CLUE_4]) {
+    objectives[OBJ_CLUE_4] = true;
+    applyScoreDelta(score, SCORE_CLUE_FOUND);
+   }
+  }
+  if (c == ENT_CLUE_2) {
+   cout << "You find a clue: the digit 2." << endl;
+   found = true;
+   if(!objectives[OBJ_CLUE_2]) {
+    objectives[OBJ_CLUE_2] = true;
+    applyScoreDelta(score, SCORE_CLUE_FOUND);
+   }
+  }
+  if (c == ENT_CLUE_7) {
+   cout << "You find a clue: the digit 7." << endl;
+   found = true;
+   if(!objectives[OBJ_CLUE_7]) {
+    objectives[OBJ_CLUE_7] = true;
+    applyScoreDelta(score, SCORE_CLUE_FOUND);  
+   }
+  }
+ } 
+ if(!found) {
+   cout << "Nothing was found upon inspection" << endl;
+ }
+ return true;
+}
+    
+         
 
