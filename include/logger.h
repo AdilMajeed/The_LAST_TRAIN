@@ -20,8 +20,11 @@ bool loadGameStateFromFile(const char* filename,
                            char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],
                            int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]);
 
+// Summary report + short session audit counts for the PDF requirement.
 void writeGameSummaryReport(const char* filename,
                             int score, int remainingEnergy, int remainingTime,
-                            const bool objectives[NUM_OBJECTIVES], bool victory);
+                            const bool objectives[NUM_OBJECTIVES], bool victory,
+                            int validMoves, int inspectCount, int pickupCount,
+                            int useCount, int invalidCommands, int emergencyTripsUsed);
 
 #endif // LOGGER_H
