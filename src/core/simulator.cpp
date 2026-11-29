@@ -123,6 +123,63 @@ bool handleInspectCommand(int currentFloor, int currentRoom, int& energy, int& t
  }
  return true;
 }
-    
-         
+ 
+bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES]) {
+ if (currentFloor < 0 || currentFloor >= NUM_FLOORS || currentRoom < 0 || currentRoom >= ROOMS_PER_FLOOR) { 
+  cout << "Out of Bounds" << endl;
+  return false;
+ }
+ if(!hasItem(inventory, inventoryCount, itemSymbol)) {
+  cout << "Desired item is not present in your inventory" << endl;
+  return false;
+ }
+ if (itemSymbol == ENT_MEDICAL_KIT) {
+  if (currentFloor != 3 || currentRoom != 0) {
+   cout << "Cannot be applied. No one needs treatment here" << endl;
+   return false;
+  }
+  if (objectives[OBJ_PASSENGER_RESCUED]) {
+   cout << "Already rescued. Passenger is fine" << endl;
+   return false;
+  }
+  applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+  objectives[OBJ_PASSENGER_RESCUED] = true;
+  applyScoreDelta(score, SCORE_RESCUE_PASSENGER);
+  cout << "Passenger was treated and Rescued" << endl;
+  return true;
+ }
+ if (itemSymbol == ENT_CAT_CARRIER) {
+  if (currentFloor != 2 || currentRoom != 2) {
+   cout << "Cannot be applied. No cat here" << endl;
+   return false;
+  }
+  if (objectives[OBJ_CAT_SECURED]) {
+   cout << "Cat is already secured." << endl;
+   return false;
+  }
+  applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+  objectives[OBJ_CAT_SECURED] = true;
+  applyScoreDelta(score, SCORE_SECURE_CAT);
+  cout << "The cat is secured" << endl;
+  return true;
+ }        
+ if (itemSymbol == ENT_FUSE) {
+  if (currentFloor != 2 || currentRoom != 3) {
+   cout << "Cannot be applied. No fuse box here" << endl;
+   return false;
+  }
+  if (objectives[OBJ_FUSE_INSTALLED]) {
+   cout << "Fuse has already been installed" << endl;
+   return false;
+  }
+  applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+  objectives[OBJ_FUSE_INSTALLED] = true;
+  applyScoreDelta(score, SCORE_INSTALL_FUSE);
+  removeItem(inventory, inventoryCount, ENT_FUSE);
+  cout << "Fuse has been installed" << endl;
+  return true;
+ }
+ cout << "The item cannot be used here" << endl;
+ return false;
+}         
 
