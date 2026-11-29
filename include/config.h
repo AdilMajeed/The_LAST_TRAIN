@@ -6,12 +6,11 @@ const int NUM_FLOORS = 5;
 const int ROOMS_PER_FLOOR = 4;
 const int TOTAL_ROOMS = 20;
 
-// --- Resource Pools ---
-// MAX_TIME/INITIAL_TIME = 100 so the full 520-point win path is reachable.
+// PDF: Energy/Time clamped 0..100; initial-state starts at Energy=100, Time=50.
 const int MAX_ENERGY = 100;
 const int MAX_TIME = 100;
 const int INITIAL_ENERGY = 100;
-const int INITIAL_TIME = 100;
+const int INITIAL_TIME = 50;
 const int INITIAL_SCORE = 0;
 
 // --- Inventory & Array Capacities ---
