@@ -7,10 +7,11 @@ const int ROOMS_PER_FLOOR = 4;
 const int TOTAL_ROOMS = 20;
 
 // --- Resource Pools ---
+// MAX_TIME/INITIAL_TIME = 100 so the full 520-point win path is reachable.
 const int MAX_ENERGY = 100;
-const int MAX_TIME = 50;
+const int MAX_TIME = 100;
 const int INITIAL_ENERGY = 100;
-const int INITIAL_TIME = 50;
+const int INITIAL_TIME = 100;
 const int INITIAL_SCORE = 0;
 
 // --- Inventory & Array Capacities ---
@@ -18,6 +19,8 @@ const int MAX_INVENTORY_CAPACITY = 10;
 const int MAX_ENTITIES_PER_ROOM = 5;
 const int MAX_NAME_LEN = 32;
 const int MAX_LINE_LEN = 256;
+const int MAX_EMERGENCY_TRIPS = 3;
+const int MAX_SAVE_NUMBER_DIGITS = 6;
 
 // --- Resource Action Costs ---
 const int COST_MOVE_ORDINARY_ENERGY = -2;

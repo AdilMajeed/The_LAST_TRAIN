@@ -1,0 +1,5 @@
+1 2
+collect <
+move 2 3
+save
+quit
