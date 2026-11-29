@@ -219,3 +219,48 @@ bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIV
  return false;
 }
    
+void runSimulation (int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])  {
+ char line[MAX_LINE_LEN];
+ bool running = true;
+ while (running) {
+  bool lift2Operational = objectives[OBJ_FUSE_INSTALLED] && objectives[OBJ_LIFT_PASS];
+  objectives[OBJ_LIFT2_ACTIVE] = lift2Operational;
+  
+  cout << endl << "F" << playerFloor + 1 << "-R" << playerRoom + 1 << " Energy: " << energy << " Time: " << time << " Score: " << score << endl;
+  cout << "Enter Command: ";
+  if (!cin.getline(line, MAX_LINE_LEN)) { 
+   break;
+  }
+  trimWhitespace(line);
+  char cmd[MAX_NAME_LEN];
+  int i = 0;
+  while (line[i] != '\0' && line[i] != ' ' && i < MAX_NAME_LEN - 1) {
+   cmd[i] = line[i];
+   i++;
+  }
+  cmd[i] = '\0';
+  while (line[i] == ' ') {
+   i++;
+  }
+  const char* arg = line + i;
+  (void)arg;
+  if (stringEquals(cmd, "quit")) {
+   running = false; 
+  }
+  else if (stringEquals(cmd, "inspect")) {
+   handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities, entityCounts[playerFloor][playerRoom], objectives, score);
+  }
+  else if (stringEquals(cmd, "help")) {
+   cout << "Commands: move F R, inspect, collect A, use A, unlock CODE, board, save, quit" << endl;
+  }
+  else {
+   cout << "Undefined command. Enter help." << endl;
+  }
+  if (checkEndConditions(energy, time, objectives)) {
+   running = false;
+  }
+ }
+}   
+        
+   
+   
