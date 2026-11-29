@@ -219,6 +219,56 @@ bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIV
  return false;
 }
    
+static bool commandInts(const char* s, int& a, int& b) {
+ int i = 0;
+ while (s[i] == ' ') {
+  i++;
+ }
+ if (s[i] < '0' || s[i] > '9') {
+  return false;
+ }
+ a = s[i] - '0';
+ i++;
+ if (s[i] != ' ') {
+  return false; 
+ }
+ while (s[i] == ' ') {
+  i++; 
+ }
+ if (s[i] < '0' || s[i] > '9') {
+  return false; 
+ }
+ b = s[i] - '0';
+ i++;
+ while (s[i] == ' ') {
+  i++;
+ }
+ return s[i] == '\0';
+}
+
+static bool boardCommand(int currentFloor, int currentRoom, int& energy, int& time, int& score, bool objectives[NUM_OBJECTIVES]) {
+ if (currentFloor != 4 || currentRoom != 1) { 
+  cout << "Train Boarding Platform is at F5-R2. You should be present there" << endl;
+  return false;
+ }
+ if(!objectives[OBJ_TRAIN_KEY]) {
+  cout << "You need the Train Key first" << endl;
+  return false;
+ }
+ if (!objectives[OBJ_PASSENGER_RESCUED] || !objectives[OBJ_CAT_SECURED]) {
+  cout << "You have to take the passenger and cat with you" << endl;
+  return false;
+ }
+ applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+ objectives[OBJ_TRAIN_PREPARED] = true;
+ applyScoreDelta(score, SCORE_PREPARE_TRAIN);
+ objectives[OBJ_MISSION_WON] = true;
+ applyScoreDelta(score, SCORE_MISSION_VICTORY);
+ cout << "Train Preparation complete. Everyone boarded safely with you" << endl;
+ return true;
+}        
+    
+
 void runSimulation (int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount, bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft, char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM], int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])  {
  char line[MAX_LINE_LEN];
  bool running = true;
@@ -243,13 +293,44 @@ void runSimulation (int& playerFloor, int& playerRoom, int& energy, int& time, i
    i++;
   }
   const char* arg = line + i;
-  (void)arg;
+  
   if (stringEquals(cmd, "quit")) {
    running = false; 
   }
   else if (stringEquals(cmd, "inspect")) {
    handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities, entityCounts[playerFloor][playerRoom], objectives, score);
   }
+  else if (stringEquals(cmd, "move")) {
+   int fl = 0, rm = 0;
+   if (!commandInts(arg, fl, rm)) {
+    cout << "Usage: move Floor Room (e.g: move 1 2)" << endl; 
+   }
+   else {
+    handleMoveCommand(fl - 1, rm - 1, playerFloor, playerRoom, energy, time, horizontalConn, inventory, inventoryCount, emergencyTripsLeft, lift2Operational);
+  }
+ } 
+  else if (stringEquals(cmd, "collect")) {
+   if (arg[0] == '\0' || arg[1] != '\0') {
+    cout << "Usage: collect SYMBOL (e.g: collect %)" << endl;
+   }
+   else {
+    handleCollectCommand(arg[0], playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor][playerRoom], inventory, inventoryCount, objectives);
+   }
+  } 
+  else if (stringEquals(cmd, "use")) {
+   if (arg[0] == '\0' || arg[1] != '\0') {
+    cout << "Usage: use SYMBOL (e.g: use *)" << endl;
+   }
+   else {
+    handleUseCommand(arg[0], playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives);    
+   }
+  } 
+  else if (stringEquals(cmd, "unlock")) {
+   handleUnlockCabinetCommand(arg, playerFloor, playerRoom, objectives, score, roomEntities, entityCounts[playerFloor][playerRoom]);
+  }
+  else if (stringEquals(cmd, "board")) {
+   boardCommand(playerFloor, playerRoom, energy, time, score, objectives);
+  }       
   else if (stringEquals(cmd, "help")) {
    cout << "Commands: move F R, inspect, collect A, use A, unlock CODE, board, save, quit" << endl;
   }
@@ -258,6 +339,13 @@ void runSimulation (int& playerFloor, int& playerRoom, int& energy, int& time, i
   }
   if (checkEndConditions(energy, time, objectives)) {
    running = false;
+   if (objectives[OBJ_MISSION_WON]) {
+    cout << "Mission Complete. Final score: " << score << endl;
+   }
+   else {
+    objectives[OBJ_MISSION_FAILED] = true;
+    cout << "Mission Failed. You ran out of energy or Time" << endl;
+   }  
   }
  }
 }   
